@@ -1,0 +1,5 @@
+@if (appInitializationService.isInitialized()) {
+  <router-outlet></router-outlet>
+} @else {
+  <app-initializer></app-initializer>
+}

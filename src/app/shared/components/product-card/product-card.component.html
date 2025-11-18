@@ -1,0 +1,89 @@
+<div class="product-card" [class]="'product-card product-card--' + size" (click)="navigateToProduct(productId)">
+  <!-- Skeleton Loading -->
+  <div class="skeleton-container" *ngIf="isLoading">
+    <div class="skeleton-image"></div>
+    <div class="skeleton-content">
+      <div class="skeleton-title"></div>
+      <div class="skeleton-description"></div>
+      <div class="skeleton-price"></div>
+      <div class="skeleton-other-models">
+        <div class="skeleton-thumbnail"></div>
+        <div class="skeleton-thumbnail"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido cargado -->
+  <ng-container *ngIf="!isLoading && product">
+    <!-- Sección superior: Imagen del producto -->
+    <div class="product-image-container">
+      <img [src]="imageUrl" [alt]="product.name" class="product-image" />
+
+      <!-- Badge de descuento -->
+      <div class="discount-badge" *ngIf="product.discount?.discount">
+        -{{ product.discount?.discount || 0 }}%
+      </div>
+
+      <!-- Icono de favoritos -->
+      <button
+        class="favorite-button"
+        [class.favorite-button--active]="isFavorite"
+        (click)="toggleFavorite($event)"
+        [attr.aria-label]="isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'">
+        <span class="material-symbols-outlined">
+          {{ isFavorite ? 'favorite' : 'favorite_border' }}
+        </span>
+      </button>
+    </div>
+
+    <!-- Sección inferior: Información del producto -->
+    <div class="product-info">
+      <!-- Título del producto -->
+      <h3 class="product-title">{{ product.name }}</h3>
+
+      <!-- Descripción del producto -->
+      <p class="product-description" [title]="product.description">{{ product.description }}</p>
+
+      <!-- Precios -->
+      <div class="product-pricing">
+        <ng-container *ngIf="product.discount; else noDiscount">
+          <!-- Con descuento -->
+          <div class="price-container">
+            <div class="price-vertical-line"></div>
+            <div class="price-column">
+              <span class="original-price">{{ product.discount.originalPrice | price }}</span>
+              <span class="discounted-price">{{ product.price | price }}</span>
+            </div>
+          </div>
+        </ng-container>
+        <ng-template #noDiscount>
+          <!-- Sin descuento -->
+          <div class="price-container">
+            <div class="price-vertical-line"></div>
+            <div class="price-column price-column--centered">
+              <span class="discounted-price">{{ product.price | price }}</span>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- Otros Modelos -->
+      <div class="other-models" *ngIf="product.otherModels && product.otherModels.length > 0">
+        <p class="other-models-label">Otros Modelos:</p>
+        <div class="other-models-thumbnails">
+          <button
+            *ngFor="let modelId of product.otherModels"
+            class="model-thumbnail"
+            (click)="selectOtherModel(modelId, $event)"
+            [attr.aria-label]="'Ver modelo ' + modelId">
+            <img
+              [src]="getModelImageUrl(modelId) || imageUrl"
+              [alt]="'Modelo ' + modelId"
+              class="thumbnail-image" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+

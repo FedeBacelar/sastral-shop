@@ -1,0 +1,97 @@
+@use '../../../../styles/breakpoints' as *;
+
+.product-carousel {
+  width: 100%;
+  position: relative;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.carousel-wrapper {
+  flex: 1;
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  will-change: transform;
+  // El gap se establece dinámicamente desde el componente
+
+  &--transition {
+    transition: transform 0.5s ease-in-out;
+  }
+}
+
+.carousel-item {
+  flex-shrink: 0;
+  // El ancho se establece dinámicamente desde el componente
+}
+
+.carousel-button {
+  background-color: var(--color-black);
+  border: none;
+  border-radius: 50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+  z-index: 10;
+
+  .material-symbols-outlined {
+    color: var(--color-white);
+    font-size: var(--font-size-base);
+    user-select: none;
+  }
+
+  &:hover:not(&--disabled) {
+    background-color: var(--color-dark);
+    transform: scale(1.1);
+  }
+
+  &:active:not(&--disabled) {
+    transform: scale(0.95);
+  }
+
+  &--disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+
+  &--prev {
+    // Posicionado a la izquierda
+  }
+
+  &--next {
+    // Posicionado a la derecha
+  }
+}
+
+// Responsive
+@media (max-width: $breakpoint-sm) {
+  .carousel-button {
+    display: none; // Ocultar flechas en móvil
+  }
+
+  .carousel-container {
+    gap: 0; // Sin gap cuando no hay flechas
+  }
+
+  .carousel-track {
+    touch-action: pan-x; // Permitir swipe horizontal
+  }
+
+  // El gap se establece dinámicamente desde el componente
+}
+

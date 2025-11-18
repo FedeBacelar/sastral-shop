@@ -1,0 +1,20 @@
+@use '../../../../../styles/breakpoints' as *;
+
+.header {
+  width: 100%;
+  position: relative;
+}
+
+.logo {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  width: var(--logo-size);
+  aspect-ratio: 1/1;
+  z-index: 5;
+
+  // Logo más pequeño en mobile
+  @media (max-width: $breakpoint-sm) {
+    width: var(--logo-size-mobile);
+  }
+}

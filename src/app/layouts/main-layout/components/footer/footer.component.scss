@@ -1,0 +1,82 @@
+@use '../../../../../styles/breakpoints' as *;
+
+.footer {
+  background-color: var(--color-dark);
+  color: var(--color-text-light);
+  padding: var(--spacing-sm);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-xs);
+
+  // En mobile: agregar margen inferior para el menú móvil fijo
+  @media (max-width: $breakpoint-sm) {
+    padding: var(--spacing-sm) var(--spacing-xs);
+    gap: var(--spacing-sm);
+    margin-bottom: calc(var(--mobile-menu-height) + env(safe-area-inset-bottom));
+  }
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  margin: var(--spacing-xs);
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+
+  // Mobile: stack vertical
+  @media (max-width: $breakpoint-sm) {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin: 0;
+  }
+}
+
+.footer-link {
+  color: var(--color-text-light);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+  padding: var(--spacing-xs) var(--spacing-sm);
+
+  &:hover {
+    opacity: var(--opacity-hover);
+  }
+
+  // Mobile: ajustes de tamaño
+  @media (max-width: $breakpoint-sm) {
+    padding: var(--spacing-xs);
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.footer-text {
+  font-size: var(--font-size-xs);
+  text-align: center;
+  padding: 0 var(--spacing-md);
+  margin: var(--spacing-xs) 0;
+  border: 1px solid var(--color-text-light);
+  border-top: 0;
+  border-bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min-content;
+  white-space: nowrap;
+
+  // Mobile: ajustes
+  @media (max-width: $breakpoint-sm) {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid var(--color-text-light);
+    border-bottom: 1px solid var(--color-text-light);
+    width: 100%;
+    max-width: var(--max-width-content);
+  }
+}

@@ -1,0 +1,12 @@
+.home-page {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-light-bg);
+  padding-bottom: var(--spacing-xl);
+}
+app-category-preview{
+  margin: var(--spacing-md);
+}
+

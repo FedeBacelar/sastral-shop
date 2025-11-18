@@ -1,0 +1,42 @@
+<div class="product-carousel">
+  <div class="carousel-container">
+    <button
+      class="carousel-button carousel-button--prev"
+      (click)="onPrevClick()"
+      [class.carousel-button--disabled]="!canGoPrev()"
+      aria-label="Producto anterior">
+      <span class="material-symbols-outlined">chevron_left</span>
+    </button>
+
+    <div class="carousel-wrapper" #carouselWrapper>
+      <div
+        class="carousel-track"
+        #carouselTrack
+        [class.carousel-track--transition]="isTransitioning"
+        [style.transform]="'translateX(' + getTransformValue() + 'px)'"
+        [style.gap.px]="gap"
+        (touchstart)="onTouchStart($event)"
+        (touchmove)="onTouchMove($event)"
+        (touchend)="onTouchEnd($event)">
+        <div
+          class="carousel-item"
+          *ngFor="let productId of extendedProductIds"
+          [style.width.px]="cardWidth">
+          <app-product-card
+            [productId]="productId"
+            [size]="size">
+          </app-product-card>
+        </div>
+      </div>
+    </div>
+
+    <button
+      class="carousel-button carousel-button--next"
+      (click)="onNextClick()"
+      [class.carousel-button--disabled]="!canGoNext()"
+      aria-label="Producto siguiente">
+      <span class="material-symbols-outlined">chevron_right</span>
+    </button>
+  </div>
+</div>
+

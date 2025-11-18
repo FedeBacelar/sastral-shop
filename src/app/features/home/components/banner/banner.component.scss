@@ -1,0 +1,107 @@
+@use '../../../../../styles/breakpoints' as *;
+
+.banner-container {
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.banner-image-wrapper {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+  pointer-events: none;
+
+  &--active {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  &--fade-in {
+    animation: fadeIn var(--transition-slow) ease-in-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.banner-pagination {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  justify-content: center;
+  align-items: center;
+}
+
+.pagination-button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--color-text-dark);
+  background-color: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all var(--transition-fast);
+
+  &:hover {
+    transform: scale(1.2);
+    border-color: var(--color-text-primary);
+  }
+
+  &--active {
+    background-color: var(--color-text-dark);
+    border-color: var(--color-text-dark);
+  }
+}
+
+// Responsive
+@media (max-width: $breakpoint-sm) {
+  .banner-image-wrapper {
+    height: 200px;
+    width: 90%;
+    border-radius: var(--spacing-xs);
+  }
+
+  .banner-pagination {
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-sm);
+  }
+
+  .pagination-button {
+    width: 10px;
+    height: 10px;
+    border-width: 1.5px;
+  }
+}
+
+@media (min-width: $breakpoint-sm) and (max-width: $breakpoint-md) {
+  .banner-image-wrapper {
+    height: 400px;
+  }
+}
+

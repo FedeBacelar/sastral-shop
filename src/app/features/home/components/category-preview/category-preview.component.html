@@ -1,0 +1,45 @@
+<div class="categories-section">
+  <!-- Skeleton Loading -->
+  <div class="skeleton-wrapper" *ngIf="isLoading">
+    <div class="skeleton-nav-wrapper">
+      <div class="skeleton-nav">
+        <div class="skeleton-button" *ngFor="let i of [1,2,3,4,5]"></div>
+      </div>
+      <div class="divider"></div>
+    </div>
+    <div class="skeleton-carousel">
+      <div class="skeleton-product" *ngFor="let i of [1,2,3,4,5]">
+        <div class="skeleton-product-image"></div>
+        <div class="skeleton-product-content">
+          <div class="skeleton-product-title"></div>
+          <div class="skeleton-product-description"></div>
+          <div class="skeleton-product-price"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido cargado -->
+  <ng-container *ngIf="!isLoading">
+    <div class="categories-nav-wrapper">
+      <div class="categories-nav">
+        <button
+          *ngFor="let item of categoriesWithProducts"
+          class="category-button"
+          [class.category-button--active]="selectedCategoryId === item.category.id"
+          (click)="selectCategory(item.category.id)">
+          {{ item.category.name }}
+        </button>
+      </div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="products-section" *ngIf="selectedCategoryId">
+      <app-product-carousel
+        [productIds]="getSelectedCategoryProducts()"
+        size="medium">
+      </app-product-carousel>
+    </div>
+  </ng-container>
+</div>
+

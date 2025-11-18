@@ -1,0 +1,22 @@
+<div class="banner-container">
+  <div class="banner-image-wrapper">
+    <img
+      *ngFor="let i of getBannerIndices()"
+      [src]="getBannerImage(i)"
+      [alt]="'Banner ' + (i + 1)"
+      class="banner-image"
+      [class.banner-image--active]="currentIndex === i"
+      [class.banner-image--fade-in]="currentIndex === i"
+    />
+  </div>
+  <div class="banner-pagination">
+    <button
+      *ngFor="let i of getBannerIndices()"
+      class="pagination-button"
+      [class.pagination-button--active]="currentIndex === i"
+      (click)="goToBanner(i)"
+      [attr.aria-label]="'Ir al banner ' + (i + 1)"
+    ></button>
+  </div>
+</div>
+

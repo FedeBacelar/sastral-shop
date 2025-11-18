@@ -1,0 +1,323 @@
+/* Variables globales SCSS - Tokens de diseño
+ *
+ * Este archivo contiene todos los tokens de diseño del sistema, organizados por categorías:
+ * - Colores (principales, texto, UI, estado y acciones)
+ * - Espaciado
+ * - Tipografía (fuentes, tamaños, weights, letter spacing)
+ * - Transiciones y animaciones
+ * - Opacidades
+ * - Tamaños de componentes (banners, botones, cards, imágenes, skeleton, thumbnails, secciones)
+ * - Z-index
+ * - Líneas y bordes
+ * - Sombras
+ * - Transformaciones y escalas
+ * - Background sizes
+ * - Line heights
+ * - Aspect ratios
+ *
+ * Todos los tokens están disponibles como variables SCSS ($variable) y como variables CSS (--variable)
+ */
+
+// Colores principales
+$color-black: #000000;
+$color-dark: #1E1E1E; // Footer y elementos oscuros
+$color-light-bg: #F5F5F5; // Fondo de la app y cards
+$color-white: #FFFFFF; // Blanco puro
+
+// Colores de texto
+$color-text-primary: #000000; // Texto principal (80% opacidad para cards)
+$color-text-light: #F5F5F5; // Texto claro (para footer)
+$color-text-dark: #1E1E1E; // Texto oscuro
+
+// Colores de UI
+$color-card-bg: #F5F5F5; // Fondo de cards
+$color-card-shadow: rgba(0, 0, 0, 0.25); // Sombra de cards (25%)
+$color-card-stroke: rgba(0, 0, 0, 0.25); // Borde de cards (25%)
+$color-text-card: rgba(0, 0, 0, 0.8); // Texto en cards (80% opacidad)
+$color-divider: rgba(0, 0, 0, 0.4); // Divisores y líneas sutiles (10% opacidad)
+
+// Colores de estado y acciones
+$color-error: #B91C1C; // Color de error/descuento (rojo)
+$color-error-dark: #991B1B; // Color de error más oscuro (hover)
+$color-text-hover: rgba(0, 0, 0, 0.5); // Texto en estado hover
+$color-white-overlay-light: rgba(255, 255, 255, 0.8); // Overlay blanco claro
+$color-black-overlay-light: rgba(0, 0, 0, 0.3); // Overlay negro claro (botones disabled)
+$color-black-overlay-very-light: rgba(0, 0, 0, 0.06); // Overlay negro muy claro (skeleton)
+$color-black-overlay-light-medium: rgba(0, 0, 0, 0.12); // Overlay negro medio claro (skeleton)
+
+// Espaciado
+$spacing-xxs: 0.125rem; // 2px
+$spacing-xs: 0.25rem; // 4px
+$spacing-sm: 0.5rem; // 8px
+$spacing-md: 1rem; // 16px
+$spacing-lg: 1.5rem; // 24px
+$spacing-xl: 2rem; // 32px
+$spacing-xxl: 3rem; // 48px
+
+// Tipografía
+$font-base: 'Roboto', sans-serif;
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-lg: 1.125rem; // 18px
+$font-size-xl: 1.25rem; // 20px
+$font-size-xxl: 1.5rem; // 24px
+
+// Transiciones
+$transition-fast: 0.2s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.5s ease;
+$transition-carousel: 0.5s ease-in-out; // Transición del carousel
+
+// Duraciones de animación
+$animation-duration-shimmer: 1.5s; // Duración de animación shimmer
+
+// Opacidades
+$opacity-hover: 0.7;
+$opacity-disabled: 0.5;
+
+// Material Icons
+$material-icons-font: 'Material Symbols Outlined';
+
+// Tamaños de componentes
+$logo-size: 75px; // Tamaño del logo
+$logo-size-mobile: 50px; // Tamaño del logo en mobile
+$mobile-menu-height: 3.5rem; // Altura del menú móvil (56px)
+$mobile-layout-padding-top: 65px; // Padding superior del layout mobile
+
+// Tamaños de banner
+$banner-height-desktop: 500px; // Altura del banner en desktop
+$banner-height-tablet: 400px; // Altura del banner en tablet
+$banner-height-mobile: 200px; // Altura del banner en mobile
+$banner-width-mobile: 90%; // Ancho del banner en mobile
+
+// Tamaños de botones
+$button-carousel-size: 1.75rem; // Tamaño de botones del carousel
+$button-favorite-size: 2rem; // Tamaño del botón de favoritos
+$button-pagination-size: 12px; // Tamaño de botones de paginación
+$button-pagination-size-mobile: 10px; // Tamaño de botones de paginación en mobile
+$button-pagination-border: 2px; // Grosor del borde de paginación
+$button-pagination-border-mobile: 1.5px; // Grosor del borde de paginación en mobile
+
+// Tamaños de cards de producto
+$product-card-width-small: 180px; // Ancho máximo de card pequeño
+$product-card-width-medium: 240px; // Ancho máximo de card medio
+$product-card-width-large: 320px; // Ancho máximo de card grande
+$product-card-width-small-mobile: 150px; // Ancho máximo de card pequeño en mobile
+$product-card-width-medium-mobile: 200px; // Ancho máximo de card medio en mobile
+$product-card-width-large-mobile: 260px; // Ancho máximo de card grande en mobile
+
+// Tamaños de imágenes de producto
+$product-image-height-small: 180px; // Altura máxima de imagen pequeña
+$product-image-height-medium: 240px; // Altura máxima de imagen media
+$product-image-height-large: 320px; // Altura máxima de imagen grande
+
+// Tamaños de skeleton
+$skeleton-image-height-small: 220px; // Altura de skeleton imagen pequeña
+$skeleton-image-height-medium: 280px; // Altura de skeleton imagen media
+$skeleton-image-height-large: 360px; // Altura de skeleton imagen grande
+$skeleton-button-width: 120px; // Ancho de skeleton button
+$skeleton-button-height: 2.5rem; // Altura de skeleton button
+$skeleton-title-height: 1.5rem; // Altura de skeleton título
+$skeleton-description-height: 1rem; // Altura de skeleton descripción
+$skeleton-price-height: 1.75rem; // Altura de skeleton precio
+
+// Tamaños de thumbnails
+$thumbnail-size: 3rem; // Tamaño de thumbnail
+$thumbnail-size-mobile: 2.5rem; // Tamaño de thumbnail en mobile
+
+// Tamaños de secciones
+$section-bar-height: 2.5em; // Altura de barra de sección
+$section-bar-height-mobile: 1.5em; // Altura de barra de sección en mobile
+$section-bar-element-width: 15px; // Ancho de elementos de barra de sección
+
+// Anchos máximos de contenido
+$content-max-width-xl: 1200px; // Ancho máximo en pantallas XL (1200px+)
+$content-max-width-xxl: 1400px; // Ancho máximo en pantallas XXL (1400px+)
+
+// Padding lateral del contenido
+$content-padding-base: $spacing-md; // Padding lateral base (16px)
+$content-padding-xl: $spacing-xl; // Padding lateral en pantallas XL (32px)
+$content-padding-xxl: $spacing-xxl; // Padding lateral en pantallas XXL (48px)
+
+// Z-index
+$z-index-mobile-menu: 1000; // Z-index del menú móvil
+$z-index-logo: 5; // Z-index del logo
+$z-index-badge: 10; // Z-index de badges y botones flotantes
+
+// Líneas y bordes
+$line-thin: 1px; // Línea delgada (dividers, borders)
+$line-medium: 2px; // Línea media (indicadores activos)
+$border-radius-small: 4px; // Border radius pequeño
+
+// Font weights
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Letter spacing
+$letter-spacing-title: 0.5px; // Espaciado de letras en títulos
+
+// Sombras
+$shadow-sm: 0 1px 2px #{$color-card-shadow};
+$shadow-md: 0 2px 4px #{$color-card-shadow};
+$shadow-lg: 0 4px 8px #{$color-card-shadow};
+$shadow-top: 0 -2px 8px #{$color-card-shadow}; // Sombra superior (menú móvil)
+
+// Porcentajes
+$max-width-content: 90%; // Ancho máximo de contenido
+
+// Transformaciones y escalas
+$transform-translate-hover: -2px; // Transformación en hover (translateY)
+$transform-scale-hover: 1.2; // Escala en hover
+$transform-scale-hover-small: 1.05; // Escala pequeña en hover
+$transform-scale-active: 0.95; // Escala en estado active
+
+// Background sizes
+$background-size-shimmer: 200% 100%; // Tamaño de background para shimmer
+
+// Line heights
+$line-height-tight: 1.2; // Line height ajustado
+$line-height-normal: 1.3; // Line height normal
+$line-height-relaxed: 1.5; // Line height relajado
+$line-height-icon: 1; // Line height para iconos
+
+// Aspect ratios
+$aspect-ratio-product: 3 / 4; // Aspect ratio de productos
+$aspect-ratio-logo: 1 / 1; // Aspect ratio del logo
+
+// Variables CSS (para uso en componentes)
+:root {
+  --color-black: #{$color-black};
+  --color-dark: #{$color-dark};
+  --color-light-bg: #{$color-light-bg};
+  --color-white: #{$color-white};
+  --color-text-primary: #{$color-text-primary};
+  --color-text-light: #{$color-text-light};
+  --color-text-dark: #{$color-text-dark};
+  --color-card-bg: #{$color-card-bg};
+  --color-card-shadow: #{$color-card-shadow};
+  --color-card-stroke: #{$color-card-stroke};
+  --color-text-card: #{$color-text-card};
+  --color-divider: #{$color-divider};
+  --font-base: #{$font-base};
+  --font-size-xs: #{$font-size-xs};
+  --font-size-sm: #{$font-size-sm};
+  --font-size-base: #{$font-size-base};
+  --font-size-lg: #{$font-size-lg};
+  --font-size-xl: #{$font-size-xl};
+  --font-size-xxl: #{$font-size-xxl};
+  --spacing-xxs: #{$spacing-xxs};
+  --spacing-xs: #{$spacing-xs};
+  --spacing-sm: #{$spacing-sm};
+  --spacing-md: #{$spacing-md};
+  --spacing-lg: #{$spacing-lg};
+  --spacing-xl: #{$spacing-xl};
+  --spacing-xxl: #{$spacing-xxl};
+  --transition-fast: #{$transition-fast};
+  --transition-base: #{$transition-base};
+  --transition-slow: #{$transition-slow};
+  --opacity-hover: #{$opacity-hover};
+  --opacity-disabled: #{$opacity-disabled};
+  --material-icons-font: #{$material-icons-font};
+  --logo-size: #{$logo-size};
+  --logo-size-mobile: #{$logo-size-mobile};
+  --mobile-menu-height: #{$mobile-menu-height};
+  --mobile-layout-padding-top: #{$mobile-layout-padding-top};
+  --z-index-mobile-menu: #{$z-index-mobile-menu};
+  --content-max-width-xl: #{$content-max-width-xl};
+  --content-max-width-xxl: #{$content-max-width-xxl};
+  --content-padding-base: #{$content-padding-base};
+  --content-padding-xl: #{$content-padding-xl};
+  --content-padding-xxl: #{$content-padding-xxl};
+  --line-thin: #{$line-thin};
+  --line-medium: #{$line-medium};
+  --font-weight-normal: #{$font-weight-normal};
+  --font-weight-medium: #{$font-weight-medium};
+  --font-weight-semibold: #{$font-weight-semibold};
+  --font-weight-bold: #{$font-weight-bold};
+  --max-width-content: #{$max-width-content};
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+  --shadow-top: #{$shadow-top};
+  --color-error: #{$color-error};
+  --color-error-dark: #{$color-error-dark};
+  --color-text-hover: #{$color-text-hover};
+  --color-white-overlay-light: #{$color-white-overlay-light};
+  --color-black-overlay-light: #{$color-black-overlay-light};
+  --color-black-overlay-very-light: #{$color-black-overlay-very-light};
+  --color-black-overlay-light-medium: #{$color-black-overlay-light-medium};
+  --banner-height-desktop: #{$banner-height-desktop};
+  --banner-height-tablet: #{$banner-height-tablet};
+  --banner-height-mobile: #{$banner-height-mobile};
+  --banner-width-mobile: #{$banner-width-mobile};
+  --button-carousel-size: #{$button-carousel-size};
+  --button-favorite-size: #{$button-favorite-size};
+  --button-pagination-size: #{$button-pagination-size};
+  --button-pagination-size-mobile: #{$button-pagination-size-mobile};
+  --button-pagination-border: #{$button-pagination-border};
+  --button-pagination-border-mobile: #{$button-pagination-border-mobile};
+  --product-card-width-small: #{$product-card-width-small};
+  --product-card-width-medium: #{$product-card-width-medium};
+  --product-card-width-large: #{$product-card-width-large};
+  --product-card-width-small-mobile: #{$product-card-width-small-mobile};
+  --product-card-width-medium-mobile: #{$product-card-width-medium-mobile};
+  --product-card-width-large-mobile: #{$product-card-width-large-mobile};
+  --product-image-height-small: #{$product-image-height-small};
+  --product-image-height-medium: #{$product-image-height-medium};
+  --product-image-height-large: #{$product-image-height-large};
+  --skeleton-image-height-small: #{$skeleton-image-height-small};
+  --skeleton-image-height-medium: #{$skeleton-image-height-medium};
+  --skeleton-image-height-large: #{$skeleton-image-height-large};
+  --skeleton-button-width: #{$skeleton-button-width};
+  --skeleton-button-height: #{$skeleton-button-height};
+  --skeleton-title-height: #{$skeleton-title-height};
+  --skeleton-description-height: #{$skeleton-description-height};
+  --skeleton-price-height: #{$skeleton-price-height};
+  --thumbnail-size: #{$thumbnail-size};
+  --thumbnail-size-mobile: #{$thumbnail-size-mobile};
+  --section-bar-height: #{$section-bar-height};
+  --section-bar-height-mobile: #{$section-bar-height-mobile};
+  --section-bar-element-width: #{$section-bar-element-width};
+  --z-index-logo: #{$z-index-logo};
+  --z-index-badge: #{$z-index-badge};
+  --transition-carousel: #{$transition-carousel};
+  --animation-duration-shimmer: #{$animation-duration-shimmer};
+  --border-radius-small: #{$border-radius-small};
+  --letter-spacing-title: #{$letter-spacing-title};
+  --transform-translate-hover: #{$transform-translate-hover};
+  --transform-scale-hover: #{$transform-scale-hover};
+  --transform-scale-hover-small: #{$transform-scale-hover-small};
+  --transform-scale-active: #{$transform-scale-active};
+  --background-size-shimmer: #{$background-size-shimmer};
+  --line-height-tight: #{$line-height-tight};
+  --line-height-normal: #{$line-height-normal};
+  --line-height-relaxed: #{$line-height-relaxed};
+  --line-height-icon: #{$line-height-icon};
+  --aspect-ratio-product: #{$aspect-ratio-product};
+  --aspect-ratio-logo: #{$aspect-ratio-logo};
+}
+
+// Clase helper para Material Icons
+.material-icons,
+.material-symbols-outlined {
+  font-family: var(--material-icons-font, 'Material Symbols Outlined');
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+

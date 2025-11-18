@@ -1,0 +1,90 @@
+@use '../../../../../styles/breakpoints' as *;
+
+.navbar {
+  background-color: var(--color-light-bg);
+  padding-top: var(--spacing-md);
+  width: 100%;
+
+  // Ocultar navbar en mobile (se usa el menú móvil)
+  @media (max-width: $breakpoint-sm) {
+    display: none;
+  }
+}
+
+.navbar-content {
+  padding: 0 var(--spacing-md);
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: var(--color-text-dark);
+  text-decoration: none;
+  position: relative;
+
+  &:hover {
+    opacity: var(--opacity-hover);
+  }
+
+  &.active {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--line-thin);
+      background-color: var(--color-text-dark);
+    }
+  }
+}
+
+.nav-icon {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-dark);
+}
+
+.nav-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-dark);
+  font-weight: var(--font-weight-normal);
+}
+
+.navbar-divider {
+  height: var(--line-thin);
+  background-color: var(--color-divider);
+  width: 100%;
+  margin-top: var(--spacing-md);
+}
+
+// Mobile: ajustes responsive
+@media (max-width: $breakpoint-sm) {
+  .navbar-content {
+    gap: var(--spacing-sm);
+  }
+
+  .nav-link {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    gap: var(--spacing-xs);
+  }
+
+  .nav-icon {
+    font-size: var(--font-size-lg);
+  }
+
+  .nav-text {
+    font-size: var(--font-size-xs);
+  }
+}

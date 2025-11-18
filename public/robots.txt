@@ -1,0 +1,16 @@
+# robots.txt para sastral-shop
+# Este archivo indica a los buscadores (Google, Bing, etc.) qué pueden rastrear en el sitio
+# sastral-shop forma parte del ecosistema Sastral Commerce
+
+# Permitir a todos los bots rastrear el sitio
+User-agent: *
+Allow: /
+
+# Bloquear áreas que no deben ser indexadas
+Disallow: /auth/
+Disallow: /api/
+Disallow: /admin/
+
+# Ubicación del sitemap (cuando lo crees)
+# Sitemap: https://www.sastral-commerce.com/sitemap.xml
+

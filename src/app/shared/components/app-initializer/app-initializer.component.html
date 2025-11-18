@@ -1,0 +1,31 @@
+<div class="app-initializer">
+  <div class="app-initializer__content">
+    <!-- Logo -->
+    <div class="app-initializer__logo-container">
+      <img
+        [src]="logoUrl()"
+        alt="Sastral Commerce"
+        class="app-initializer__logo"
+        (error)="onLogoError($event)"
+      />
+    </div>
+
+    <!-- Icono animado -->
+    <div class="app-initializer__icon-container">
+      <span class="material-symbols-outlined app-initializer__icon">
+        settings
+      </span>
+    </div>
+
+    <!-- Mensaje -->
+    <div class="app-initializer__message-container">
+      <p class="app-initializer__message">{{ currentMessage }}</p>
+      <div class="app-initializer__dots">
+        <span class="app-initializer__dot"></span>
+        <span class="app-initializer__dot"></span>
+        <span class="app-initializer__dot"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
